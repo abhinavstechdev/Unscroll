@@ -1,0 +1,6 @@
+{
+  "name": "Unscroll.",
+  "description": "Privacy-focused, offline digital accountability coach and short-form video tracker for Instagram Reels, YouTube Shorts, and TikTok.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

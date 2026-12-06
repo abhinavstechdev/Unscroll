@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Unscroll</string>
+    <string name="accessibility_service_description">Unscroll uses Accessibility access strictly on-device to detect when you are inside Instagram Reels, YouTube Shorts, or TikTok short-form video feeds and count video transitions. No personal messages, screen content, or video media are ever recorded or transmitted.</string>
+    <string name="notification_channel_tracking">Background Tracking</string>
+    <string name="notification_channel_alerts">Accountability Alerts</string>
+    <string name="notification_channel_reports">Daily &amp; Weekly Reports</string>
+</resources>

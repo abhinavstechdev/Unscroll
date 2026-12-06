@@ -1,0 +1,1104 @@
+# Build Unscroll — Digital Accountability & Doomscrolling Tracker
+
+Create a fully functional, privacy-focused, open-source Android application called **Unscroll.**, designed to help people recognize, understand, and reduce unconscious short-form video consumption.
+
+**Brand tagline:** Your Attention. Your Control.
+
+The application should act as a personal digital accountability coach rather than just another screen-time tracker.
+
+Use the attached UI reference image as the primary visual design specification. Reproduce its design language, layouts, typography, visual hierarchy, component styling, spacing, navigation, and overall appearance as closely as possible.
+
+Do not create a website, landing page, promotional banner, or non-functional visual prototype. Create a complete Android application with genuine device-level functionality.
+
+Make all necessary implementation decisions independently.
+
+# 1. Core Purpose
+
+Many people spend hours watching short-form videos without realizing how much time they have lost.
+
+Unscroll should automatically detect this behavior, measure it accurately, and provide real-time interventions that encourage users to make conscious decisions about their attention.
+
+The application must support all three platforms from its initial release:
+
+- Instagram Reels
+- YouTube Shorts
+- TikTok
+
+All three platforms are equally important and must have independently functioning tracking capabilities.
+
+# 2. Visual Design System
+
+Follow the attached reference image using the following combined design language:
+
+**Nothing OS × Swiss Minimalism × Premium Bento**
+
+The application must feel like a professionally designed, premium Android utility with a distinctive identity.
+
+## Color Palette
+
+- Primary background: #101010
+- Secondary background: #151515
+- Card background: #1C1C1C
+- Elevated surfaces: #242424
+- Card borders: #303030
+- Primary text: #F5F5F5
+- Secondary text: #A0A0A0
+- Muted text: #707070
+- Warning and exceeded limits: #FF535D
+- Success and improvement: #65C49A
+- Achievement accent: #F5C45B
+- Instagram accent: #D66B9E
+- YouTube accent: #FF4545
+- TikTok accent: #65D6D0
+
+Dark mode should be the default appearance, matching the attached reference image.
+
+Also provide a properly designed light mode and system-controlled appearance mode.
+
+## Typography
+
+- Use bold Swiss-inspired typography.
+- Use Nothing-inspired dot-matrix typography for major numerical counters and selected branding elements.
+- Use highly readable typography for descriptions, settings, labels, and charts.
+- Make important statistics significantly larger than supporting information.
+- Use consistent numerical alignment.
+- Avoid unnecessary decorative fonts.
+- Ensure dot-matrix numbers remain readable at different sizes.
+
+## Component Styling
+
+- Premium Bento-style modular cards.
+- Consistent rounded corners.
+- Thin, subtle borders.
+- Flat monochromatic surfaces.
+- Carefully controlled spacing.
+- Minimal outlined icons.
+- Platform-specific icons and accent colors.
+- Clear progress indicators.
+- Minimal shadows.
+- No excessive gradients, glass effects, glowing borders, or decorative elements.
+
+The application should communicate discipline, clarity, awareness, and control.
+
+# 3. Mandatory First-Time Permission Onboarding
+
+When the application is opened for the first time, display a dedicated permission setup screen before allowing the user to enter the main dashboard.
+
+This screen must follow the same Nothing OS-inspired design language as the rest of the application.
+
+## Permission Setup Screen
+
+Display:
+
+- Unscroll branding.
+- Heading: "Let's get you ready."
+- A short explanation of why permissions are necessary.
+- Permission setup progress, such as "2 of 5 permissions enabled."
+- A progress bar.
+- Individual permission cards.
+- A Continue button.
+- A privacy assurance message.
+
+Automatically identify and list every permission and special system access genuinely required for the application.
+
+Include:
+
+- Application usage access.
+- Accessibility access for scrolling and short-form video detection.
+- Notification permission.
+- Background operation access, where required.
+- Battery optimization exemption, where necessary and supported.
+- Display over other applications, if required for intervention popups.
+- Any additional access genuinely required for reliable functionality.
+
+Each permission card must include:
+
+- Permission icon.
+- Permission name.
+- Explanation of why it is needed.
+- Mandatory or optional designation.
+- Current permission status.
+- Enable button.
+- Green checkmark when successfully granted.
+
+## Critical Permission Workflow
+
+- Open the correct system settings page when the user selects Enable.
+- Automatically recheck permission status when the user returns.
+- Keep the permission onboarding screen visible until every mandatory permission is verified.
+- Never dismiss the permission page after the user grants only one permission.
+- Preserve permission setup progress after closing or restarting the application.
+- Never assume that a permission has been granted.
+- Never display a false permission status.
+- Allow optional permissions to be skipped with an explanation of the affected functionality.
+- Disable the Continue button until all mandatory permissions are granted.
+- Allow users to exit onboarding and return later.
+- Explain any device-specific restrictions that prevent permission activation.
+
+After successful setup, allow the user to configure their initial preferences and enter the main application.
+
+Include a permanent Permission Manager inside Settings.
+
+If any permission is revoked later, immediately update the tracking status and provide a clear option to restore the permission.
+
+# 4. Initial Personalization
+
+After completing permission setup, guide users through a simple initial configuration process.
+
+Allow users to configure:
+
+- Daily short-form video time limit.
+- Daily video count limit.
+- Maximum continuous scrolling session.
+- Platforms to monitor.
+- Personal productivity goals.
+- Study or work hours.
+- Preferred accountability coach personality.
+- Notification frequency.
+- Intervention popup preferences.
+
+Provide sensible default values that users can customize.
+
+Do not make optional personalization unnecessarily complicated.
+
+# 5. Accurate Real-Time Tracking
+
+Automatically track Instagram Reels, YouTube Shorts, and TikTok independently.
+
+For each platform, record:
+
+- Total application usage time.
+- Actual detected short-form video viewing time.
+- Number of videos viewed.
+- Number of video transitions.
+- Number of scrolling actions.
+- Average viewing time per video.
+- Continuous scrolling duration.
+- Number of viewing sessions.
+- Longest scrolling session.
+- Current session duration.
+- Time spent beyond configured limits.
+- Daily and historical activity.
+
+## Tracking Accuracy Requirements
+
+Differentiate normal application usage from short-form video consumption.
+
+For example:
+
+- Instagram messaging must not count as Reels viewing.
+- Instagram profile browsing must not count as Reels viewing.
+- Regular YouTube videos must not count as Shorts.
+- YouTube comments and search results must not generate false Shorts counts.
+- TikTok messaging and unrelated browsing must not generate false video counts.
+
+Prevent duplicate counting caused by:
+
+- Interface refreshes.
+- Repeated detection events.
+- Loading screens.
+- Opening comments.
+- Opening sharing menus.
+- Pausing or resuming playback.
+- Automatic video loops.
+- Unrelated scrolling gestures.
+- Temporary interface changes.
+
+Distinguish newly encountered videos from revisited videos wherever reliably possible.
+
+Maintain separate statistics for video transitions, detected video views, and scrolling gestures.
+
+Do not treat every swipe as a confirmed video view.
+
+Pause viewing-time tracking when the user:
+
+- Leaves the relevant video interface.
+- Switches applications.
+- Locks the device.
+- Turns off the screen.
+- Stops consuming short-form content.
+
+If reliable tracking is unavailable, display an appropriate limitation or tracking interruption status.
+
+Never fabricate statistics.
+
+# 6. Main Navigation
+
+Reproduce the bottom navigation shown in the reference image.
+
+The application must contain four primary sections:
+
+1. Home
+2. Analytics
+3. Goals
+4. Settings
+
+## Navigation Appearance
+
+- Fixed bottom navigation bar.
+- Dark monochromatic background.
+- Minimal outlined icons.
+- Text labels underneath icons.
+- Selected tab displayed inside a white rounded rectangular container.
+- Selected icon and label displayed in black.
+- Unselected icons and labels displayed in white or muted gray.
+- Smooth transitions between selected tabs.
+- Consistent navigation height across all screens.
+- Proper spacing from Android system navigation areas.
+
+Preserve each section's scroll position and relevant state when switching tabs.
+
+# 7. Home Dashboard
+
+Reproduce the first screen of the attached reference image as closely as possible.
+
+## Header
+
+Display:
+
+- Nothing-inspired dotted Unscroll logo.
+- Bold "Unscroll." wordmark.
+- Tagline: "Your Attention. Your Control."
+- Settings shortcut in the upper-right corner.
+- Live tracking status with a small colored indicator.
+
+Tracking states must include:
+
+- Tracking active.
+- Tracking paused.
+- Permission required.
+- Tracking interrupted.
+- Platform detection unavailable.
+
+The displayed status must reflect the actual application state.
+
+## Primary Video Counter Card
+
+Create a large, full-width Bento card containing:
+
+- Label: "Videos Watched Today"
+- Oversized white dot-matrix numerical counter.
+- Comparison against the daily video goal.
+- Horizontal progress bar.
+- Daily video limit.
+- Percentage of the daily limit consumed.
+
+Example reference appearance:
+
+- Videos Watched Today
+- 247
+- +197 above your goal
+- Daily Limit: 50 videos
+- 494%
+
+Use red accents when the user exceeds their limit.
+
+Use green or neutral accents when the user remains within their limit.
+
+Cap the visual progress bar at its maximum width while allowing the percentage label to exceed 100%.
+
+All displayed values must come from real recorded statistics.
+
+## Secondary Bento Statistics
+
+Below the primary counter, display a two-column, two-row Bento grid.
+
+Card 1:
+
+- Clock icon.
+- Total short-form video viewing time.
+- Label: "Scrolling Time"
+
+Card 2:
+
+- Warning icon.
+- Time spent beyond the daily budget.
+- Label: "Over Budget"
+- Red text and subtle warning surface when the limit is exceeded.
+
+Card 3:
+
+- Session icon.
+- Total number of scrolling sessions.
+- Label: "Sessions"
+
+Card 4:
+
+- Session duration icon.
+- Longest continuous scrolling session.
+- Label: "Longest Session"
+
+Use consistent card heights, padding, and alignment.
+
+## Platform Breakdown
+
+Create a section titled "Platform Breakdown".
+
+Display three full-width platform cards:
+
+### Instagram Reels
+
+- Instagram icon.
+- Platform name.
+- Number of Reels viewed.
+- Total Reels viewing time.
+- Compact pink activity visualization.
+
+### YouTube Shorts
+
+- YouTube icon.
+- Platform name.
+- Number of Shorts viewed.
+- Total Shorts viewing time.
+- Compact red activity visualization.
+
+### TikTok
+
+- TikTok icon.
+- Platform name.
+- Number of videos viewed.
+- Total viewing time.
+- Compact teal activity visualization.
+
+Each platform card must be selectable and open a detailed platform analytics screen.
+
+If a platform is not installed or is disabled, display its actual status rather than misleading statistics.
+
+## Additional Dashboard Information
+
+Below the platform breakdown, provide compact sections for:
+
+- Total monitored application usage time.
+- Comparison with yesterday.
+- Current accountability coach feedback.
+- Daily goal progress.
+- Recent scrolling sessions.
+
+Keep the primary dashboard faithful to the reference image. Additional information should appear naturally below the main content instead of overcrowding the initial viewport.
+
+# 8. Analytics Screen
+
+Reproduce the second screen of the attached reference image.
+
+## Header and Date Filters
+
+Display a large "Analytics" heading.
+
+Below the heading, provide rounded date-filter controls:
+
+- Today
+- 7 Days
+- 30 Days
+
+Also provide access to Yesterday and custom date ranges without overcrowding the primary filter row.
+
+The selected filter must use a white background and black text.
+
+Unselected filters must use dark rounded surfaces.
+
+## Total Time Analytics Card
+
+Create a large Bento card displaying:
+
+- Label: "Total Time"
+- Large total viewing duration.
+- Percentage comparison against the appropriate previous period.
+- Compact activity icon.
+- Detailed bar chart.
+
+For today's view, display hourly activity.
+
+For weekly and monthly views, display daily activity.
+
+Chart requirements:
+
+- Dark background.
+- Subtle horizontal gridlines.
+- Readable axis labels.
+- Rounded vertical bars.
+- Red or neutral bars for consumption.
+- Green accents for genuine improvement where appropriate.
+- Interactive chart selection.
+- Exact values when selecting individual data points.
+
+Do not display misleading comparisons when historical data is unavailable.
+
+## Platform Comparison Card
+
+Create a large Bento card containing a donut chart.
+
+The center of the chart should display the total number of videos viewed.
+
+Display platform legends beside or below the chart:
+
+- Instagram Reels.
+- YouTube Shorts.
+- TikTok.
+
+For each platform, display:
+
+- Platform icon.
+- Video count.
+- Percentage of total consumption.
+- Matching chart color.
+
+Allow users to switch between video count and viewing-time comparisons.
+
+Ensure chart colors match their corresponding platform legends.
+
+## Peak Scrolling Time Card
+
+Display:
+
+- Clock icon.
+- Label: "Peak Scrolling Time"
+- Most active scrolling period.
+- Number of videos viewed during that period.
+
+## Additional Analytics
+
+Include:
+
+- Daily consumption trends.
+- Total application usage versus short-form video viewing.
+- Average viewing time per video.
+- Session duration trends.
+- Number of scrolling sessions.
+- Longest scrolling session.
+- Most frequently used platform.
+- Time spent beyond daily limits.
+- Goal completion trends.
+- Time saved compared with previous periods.
+- Individual session history.
+
+All charts must update according to actual recorded data and selected date ranges.
+
+# 9. Platform Detail Screens
+
+When the user selects Instagram Reels, YouTube Shorts, or TikTok, open a dedicated detail screen.
+
+Display:
+
+- Platform icon and name.
+- Tracking status.
+- Total application usage time.
+- Short-form video viewing time.
+- Videos viewed.
+- Scroll actions.
+- Average time per video.
+- Number of sessions.
+- Longest session.
+- Hourly activity.
+- Historical activity.
+- Platform-specific goals.
+- Platform-specific notification thresholds.
+- Recent scrolling sessions.
+
+Maintain the same premium Bento visual language.
+
+# 10. Goals Screen
+
+Reproduce the third screen of the attached reference image.
+
+## Header
+
+Display:
+
+- Large "Goals" heading.
+- Plus icon in the upper-right corner for creating new goals.
+
+## Goal Cards
+
+### Daily Video Limit
+
+Display:
+
+- Target icon.
+- Goal name.
+- Configured video limit.
+- Progress bar.
+- Current count versus daily limit.
+
+### Daily Time Limit
+
+Display:
+
+- Clock icon.
+- Goal name.
+- Configured daily time limit.
+- Progress bar.
+- Current viewing time versus allowed time.
+
+### Max Continuous Session
+
+Display:
+
+- Continuous-session icon.
+- Configured session duration limit.
+- Current or relevant session duration.
+- Progress bar.
+
+Clearly distinguish the current session from the longest session recorded today.
+
+### No Scrolling During Study Hours
+
+Display:
+
+- Calendar icon.
+- Goal name.
+- Configured time range.
+- Current compliance status.
+
+Use green indicators for achieved goals and red indicators for exceeded limits.
+
+All goal cards must be editable.
+
+## Weekly Progress
+
+Create a section titled "Progress This Week".
+
+Display seven compact day cards:
+
+- Mon
+- Tue
+- Wed
+- Thu
+- Fri
+- Sat
+- Sun
+
+Each card should show the corresponding day's video count or selected goal metric.
+
+Use:
+
+- Green accents for successful days.
+- Red accents for exceeded limits.
+- Neutral colors for incomplete or unavailable data.
+
+Allow users to select individual days for more information.
+
+## Achievement and Improvement Card
+
+Create a premium feedback card containing:
+
+- Achievement icon.
+- Short improvement message.
+- Relevant supporting statistics.
+
+Example:
+
+"You improved yesterday!"
+
+"89 videos — 47% fewer than the previous day."
+
+Only display achievements supported by real data.
+
+## Custom Goals
+
+Allow users to create, edit, enable, disable, and delete goals.
+
+Support:
+
+- Daily video limits.
+- Daily time limits.
+- Weekly consumption limits.
+- Platform-specific limits.
+- Maximum continuous session duration.
+- No-scrolling periods.
+- Study hours.
+- Work hours.
+- Bedtime restrictions.
+- Personal productivity goals.
+
+# 11. Real-Time Accountability Notifications
+
+Automatically deliver notifications when users reach their configured thresholds.
+
+Support notifications based on:
+
+- Number of videos viewed.
+- Continuous scrolling duration.
+- Total daily viewing time.
+- Daily video limits.
+- Time spent beyond configured limits.
+- Restricted scrolling periods.
+- Personal productivity goals.
+
+Example messages:
+
+- "You've watched 25 videos in 12 minutes. Was that intentional?"
+- "You've been scrolling continuously for 20 minutes."
+- "You've reached your daily entertainment limit."
+- "100 videos today. Is this how you planned to spend your time?"
+- "You've exceeded your daily budget by 30 minutes."
+- "You planned to study today. Is continuing to scroll helping you achieve that goal?"
+
+Notifications must use real recorded statistics.
+
+Include configurable notification frequency, cooldown periods, and quiet hours.
+
+Prevent notification spam.
+
+# 12. Accountability Coach
+
+Create an offline accountability coach that adapts its messages to actual user behavior.
+
+Provide four selectable personalities.
+
+## Gentle Coach
+
+Supportive, encouraging reminders that promote healthier habits.
+
+## Direct Coach
+
+Clear, straightforward feedback about time usage and personal goals.
+
+## Strict Coach
+
+Firm messages that challenge procrastination, excessive scrolling, and ignored commitments.
+
+Example:
+
+"You've exceeded your daily limit by 94 minutes. Your goals haven't changed, but your actions have."
+
+## Roast Mode
+
+Optional witty and sarcastic reminders that challenge unnecessary scrolling.
+
+Example:
+
+"247 videos today. At this point, your thumb deserves a salary."
+
+Roast Mode must never become abusive, humiliating, discriminatory, or personally insulting.
+
+The coach should consider:
+
+- Current scrolling behavior.
+- Daily consumption.
+- Previous performance.
+- User-defined goals.
+- Repeated limit violations.
+- Improvements over time.
+
+Recognize genuine progress instead of only criticizing excessive consumption.
+
+All coaching functionality must work offline.
+
+# 13. Real-Time Intervention Popups
+
+Create optional intervention popups that appear while users are consuming short-form videos.
+
+Use the same monochromatic Nothing OS-inspired appearance.
+
+## Popup Design
+
+Display:
+
+- Small Unscroll branding.
+- Current platform icon.
+- Large heading: "Still scrolling?"
+- Oversized dot-matrix video counter.
+- Current session duration.
+- Number of videos viewed during the session.
+- Total videos viewed today.
+- Remaining daily time budget.
+- Context-aware accountability message.
+
+Example:
+
+"58 videos. 32 minutes."
+
+"You opened Instagram for a quick break. Is this still a break?"
+
+Provide clearly separated actions:
+
+- Stop Scrolling
+- Take a Break
+- Continue for 5 Minutes
+- Dismiss
+
+Use a prominent white primary action button with black text.
+
+Use dark outlined secondary buttons.
+
+Ensure popups:
+
+- Do not overlap essential system controls.
+- Do not trap users.
+- Can always be dismissed.
+- Respect configured cooldown periods.
+- Do not repeatedly appear for the same threshold.
+- Do not interfere with emergency or essential device functionality.
+
+If an action cannot reliably perform its intended behavior on a particular device, explain the limitation instead of displaying a non-functional button.
+
+# 14. Settings Screen
+
+Reproduce the fourth screen of the attached reference image.
+
+Display a large "Settings" heading followed by vertically arranged premium rounded cards.
+
+Every settings card should contain:
+
+- Minimal outlined icon on the left.
+- Bold setting title.
+- Smaller descriptive subtitle.
+- Right-facing navigation chevron.
+- Consistent padding and height.
+
+Include the following settings sections in this order.
+
+## Permission Manager
+
+Subtitle: "Required for accurate tracking"
+
+Provide:
+
+- All required permissions.
+- Real-time permission status.
+- Enable and restore actions.
+- Permission explanations.
+- Device-specific troubleshooting.
+- Missing permission warnings.
+
+## Tracking & Platforms
+
+Subtitle: "Instagram, YouTube, TikTok"
+
+Provide:
+
+- Individual platform tracking controls.
+- Tracking status.
+- Tracking pause and resume.
+- Platform detection diagnostics.
+- Background tracking status.
+- Session detection preferences.
+
+## Limits & Goals
+
+Subtitle: "Time, video count, session limit"
+
+Provide:
+
+- Daily time limits.
+- Daily video limits.
+- Platform-specific limits.
+- Maximum session duration.
+- Study and work schedules.
+- Personal goals.
+
+## Accountability Coach
+
+Subtitle: Display the currently selected coach personality.
+
+Provide:
+
+- Gentle Coach.
+- Direct Coach.
+- Strict Coach.
+- Roast Mode.
+- Coach message previews.
+- Coaching intensity preferences.
+
+## Notifications
+
+Subtitle: "Reminders, interventions, reports"
+
+Provide:
+
+- Notification controls.
+- Intervention popup controls.
+- Video count thresholds.
+- Session duration thresholds.
+- Notification cooldowns.
+- Quiet hours.
+- Daily reports.
+- Weekly reports.
+
+## Appearance
+
+Subtitle: "Light, Dark, Nothing style"
+
+Provide:
+
+- Dark theme.
+- Light theme.
+- System theme.
+- Dot-matrix counter preferences.
+- Accent color preferences.
+- Animation controls.
+- Reduced-motion mode.
+
+## Data & Privacy
+
+Subtitle: "On-device only, no account"
+
+Provide:
+
+- Local data information.
+- Privacy explanations.
+- Activity history controls.
+- Data retention preferences.
+- Delete selected activity.
+- Delete all activity.
+- Complete application data reset.
+
+Require confirmation before destructive actions.
+
+## Export & Backup
+
+Subtitle: "Save or restore your data"
+
+Provide:
+
+- Export activity statistics.
+- Export settings.
+- Create local backups.
+- Restore local backups.
+- Import previously exported data.
+
+## About Unscroll
+
+Subtitle: "Open-source, offline, and free"
+
+Display:
+
+- Application branding.
+- Application version.
+- Open-source information.
+- License information.
+- Source repository link when available.
+- Contributor information.
+- Privacy information.
+- Acknowledgments.
+
+Do not invent repository links or contributor details.
+
+# 15. Daily and Weekly Accountability Reports
+
+Generate automatic reports containing:
+
+- Total videos viewed.
+- Total short-form video viewing time.
+- Total monitored application usage.
+- Individual platform breakdown.
+- Number of scrolling sessions.
+- Longest session.
+- Time spent beyond daily limits.
+- Goals achieved or missed.
+- Comparison against previous periods.
+- Personalized accountability feedback.
+
+Allow users to open previous reports.
+
+Provide optional daily and weekly summary notifications.
+
+Maintain the same visual design system for report screens.
+
+# 16. Background Tracking Reliability
+
+Tracking must continue reliably while supported applications are being used, even when Unscroll itself is not open.
+
+The application should:
+
+- Recover tracking after supported device restarts.
+- Detect interrupted tracking.
+- Detect missing permissions.
+- Detect background restrictions.
+- Provide clear troubleshooting instructions.
+- Prevent duplicate tracking processes.
+- Minimize battery consumption.
+- Minimize memory consumption.
+- Preserve recorded activity after unexpected interruptions.
+
+Never display tracking as active when tracking is not actually functioning.
+
+Provide a dedicated diagnostics screen containing:
+
+- Current tracking state.
+- Permission status.
+- Background operation status.
+- Supported platform detection status.
+- Last successful detection.
+- Last recorded activity.
+- Recent tracking errors.
+- Troubleshooting actions.
+
+# 17. Animations and Transitions
+
+Apply smooth, consistent animations throughout the entire application.
+
+Include:
+
+- Bottom navigation transitions.
+- Screen transitions.
+- Card opening and closing.
+- Numerical counter updates.
+- Progress bar changes.
+- Chart updates.
+- Date filter selection.
+- Goal creation and editing.
+- Settings navigation.
+- Permission status changes.
+- Notification interactions.
+- Popup appearance and dismissal.
+- Toggle switches.
+- Buttons.
+- Dialogs.
+- Loading states.
+- Empty states.
+- Theme switching.
+
+Animations should be short, responsive, and purposeful.
+
+Avoid unnecessary animation loops and expensive decorative effects.
+
+Do not allow animations to delay user interaction or create visible lag.
+
+Respect reduced-motion preferences.
+
+# 18. Layout and Responsive Behavior
+
+Match the attached reference image while ensuring the application remains usable across different Android screen sizes.
+
+Requirements:
+
+- No overlapping cards.
+- No overlapping icons or text.
+- No clipped content.
+- No inaccessible controls.
+- No navigation bar overlapping page content.
+- No status bar overlapping headings.
+- No horizontal overflow.
+- No fixed layouts that break on smaller screens.
+- Consistent spacing between components.
+- Proper scrolling behavior.
+- Correct keyboard handling.
+- Readable text at different system font sizes.
+- Appropriate touch target sizes.
+- Proper system navigation and display cutout spacing.
+
+Do not simply copy the reference image as a background or reproduce its phone frames.
+
+Build genuine, interactive application screens matching the visual reference.
+
+# 19. Empty, Loading, and Error States
+
+Design proper states for every screen.
+
+When no activity has been recorded:
+
+- Display zero statistics.
+- Show an appropriate empty-state message.
+- Explain how tracking begins.
+- Display actual tracking status.
+
+When historical data is unavailable:
+
+- Do not display fabricated charts.
+- Do not calculate misleading improvement percentages.
+- Explain that more activity is needed.
+
+When tracking fails:
+
+- Display a clear warning.
+- Explain the affected platform or functionality.
+- Provide a troubleshooting action.
+
+The example numbers in the attached reference image are for visual guidance only. Never use them as actual user statistics.
+
+# 20. Privacy and Open-Source Philosophy
+
+Unscroll must be completely privacy-focused.
+
+- No mandatory account creation.
+- No cloud database.
+- No advertisements.
+- No subscriptions.
+- No external analytics.
+- No unnecessary internet access.
+- No collection of private messages.
+- No recording of video content.
+- No storage of sensitive information displayed in monitored applications.
+- No unnecessary collection of screen content.
+- No transmission of personal activity data.
+- All tracking statistics must remain on the user's device.
+- Users must have full control over their data.
+
+The application must work completely offline.
+
+Clearly explain how accessibility and usage permissions are used.
+
+Only access information genuinely required for tracking.
+
+Organize the project so that other developers can understand, customize, modify, and extend it easily.
+
+Include documentation for installation, configuration, permissions, tracking limitations, customization, and open-source contributions.
+
+# 21. Testing and Completion Requirements
+
+Do not deliver a visual prototype, simulated dashboard, or incomplete application.
+
+Every visible button, setting, chart, navigation item, permission action, and feature must have genuine functionality.
+
+Independently verify Instagram Reels, YouTube Shorts, and TikTok tracking.
+
+Test:
+
+- First-time permission onboarding.
+- Returning from individual permission screens.
+- Granting permissions one at a time.
+- Permission denial.
+- Permission revocation.
+- Application closure during onboarding.
+- Application restart during onboarding.
+- Switching between monitored platforms.
+- Rapid video scrolling.
+- Repeated video playback.
+- Scrolling backward.
+- Opening comments.
+- Opening sharing menus.
+- Normal application usage outside short-form video interfaces.
+- Device locking and unlocking.
+- Application closure and reopening.
+- Device restart.
+- Background restrictions.
+- Tracking interruptions.
+- Daily statistics rollover.
+- Notification accuracy.
+- Intervention popup functionality.
+- Goal progress calculations.
+- Historical data persistence.
+- Data export and restoration.
+- Theme switching.
+- Different screen sizes.
+- Animation performance.
+- Battery consumption.
+
+Do not claim that a feature has been verified on a real device unless such verification has actually occurred.
+
+If any functionality cannot be implemented or verified, explicitly report the limitation instead of silently replacing it with simulated behavior.
+
+# 22. Final Product Expectations
+
+Deliver a complete, functional, visually polished, customizable, open-source Android application.
+
+The final interface should closely match the attached reference image across Home, Analytics, Goals, and Settings.
+
+Extend the same design language to permission onboarding, personalization, platform details, notifications, intervention popups, reports, diagnostics, and every secondary screen.
+
+Prioritize the following in order:
+
+1. Accurate video and scrolling detection.
+2. Reliable background tracking.
+3. Complete permission management.
+4. Genuine accountability interventions.
+5. Privacy and offline functionality.
+6. Battery and memory efficiency.
+7. Reference-image design fidelity.
+8. Smooth animations and transitions.
+9. Open-source customization and maintainability.
+
+Unscroll should help users recognize how much attention they are giving to short-form content and make conscious decisions about how they spend their time.
+
+**Unscroll. — Your Attention. Your Control.**
